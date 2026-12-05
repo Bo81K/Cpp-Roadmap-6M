@@ -1,12 +1,12 @@
 #include <iostream>
-#include <string>
 #include <map>
+#include <string>
 
 int main() {
     std::cout << "std::string\n";
     // по сути string это vector<char> со своими удобными методами
     std::string name = "Hello";
-    name += ", World!"; //конкатенация
+    name += ", World!";  //конкатенация
 
     std::cout << "String: " << name << "\n";
     std::cout << "Length: " << name.length() << "\n";
@@ -22,12 +22,12 @@ int main() {
     // map хранит пары ключ-значение, отсортированные по ключу
     // ключ std::string, значение int
     std::map<std::string, int> ages;
-    
+
     //map автоматически отсортирует ключи в алфавитном порядке
     ages["Chad"] = 22;
     ages["Alice"] = 25;
     ages["Bob"] = 30;
-    
+
     // обращение по ключу
     std::cout << "Alice is " << ages["Alice"] << "\n";
 
@@ -38,7 +38,7 @@ int main() {
     }
 
     // проверка наличия ключа
-    if (ages.count("Bob") > 0){
+    if (ages.count("Bob") > 0) {
         std::cout << "Bob exists in the map!\n";
     }
 

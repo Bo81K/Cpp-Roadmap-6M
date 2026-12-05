@@ -1,18 +1,18 @@
 #include "vector.h"
 
-int main(void){
+int main(void) {
     IntVector v1;
 
     assert(vector_init(&v1) == 0);
 
-    for(int i = 0; i < 100; ++i){
+    for (int i = 0; i < 100; ++i) {
         assert(vector_push_back(&v1, i * 10) == 0);
     }
 
     printf("Original vector:\n");
     vector_print(&v1);
 
-    const char *filename = "test_vector.bin";
+    const char* filename = "test_vector.bin";
 
     // Сохраняем
     assert(vector_save(&v1, filename) == 0);
@@ -24,8 +24,8 @@ int main(void){
 
     assert(v2.size == v1.size);
 
-    for(size_t i = 0; i< v1.size; ++i){
-        int val1 = 0 , val2 = 0;
+    for (size_t i = 0; i < v1.size; ++i) {
+        int val1 = 0, val2 = 0;
         assert(vector_get(&v1, i, &val1) == 0);
         assert(vector_get(&v2, i, &val2) == 0);
         assert(val1 == val2);

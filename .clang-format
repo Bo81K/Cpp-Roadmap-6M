@@ -1,0 +1,20 @@
+BasedOnStyle: Google
+
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+AccessModifierOffset: -4
+NamespaceIndentation: All
+
+ColumnLimit: 100
+
+AllowShortEnumsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: true
+
+DerivePointerAlignment: false
+PointerAlignment: Left
+
+InsertNewlineAtEOF: true
+
+ReflowComments: false

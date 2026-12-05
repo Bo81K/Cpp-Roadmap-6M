@@ -1,7 +1,6 @@
 #include "vector.h"
 
-int main(void){
-
+int main(void) {
     int value = 0;
     IntVector empty;
 
@@ -27,7 +26,7 @@ int main(void){
 
     assert(vector_init(&bigVec) == 0);
 
-    for(int i = 0 ; i < 1000; ++i){
+    for (int i = 0; i < 1000; ++i) {
         assert(vector_push_back(&bigVec, i) == 0);
     }
 
@@ -43,19 +42,18 @@ int main(void){
 
     assert(vector_init(&v) == 0);
 
-    for(int i = 0; i < 20; ++i){
+    for (int i = 0; i < 20; ++i) {
         assert(vector_push_back(&v, i * 10) == 0);
     }
-    
+
     assert(v.size == 20);
     assert(v.capacity >= v.size);
-
 
     assert(vector_get(&v, 0, &value) == 0);
     assert(value == 0);
 
     assert(vector_get(&v, 19, &value) == 0);
-    assert(value ==190);
+    assert(value == 190);
 
     assert(vector_set(&v, 0, 123) == 0);
     assert(vector_get(&v, 0, &value) == 0);

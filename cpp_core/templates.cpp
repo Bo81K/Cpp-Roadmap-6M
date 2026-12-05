@@ -2,15 +2,15 @@
 #include <string>
 
 template <typename T>
-void mySwap(T& a, T& b){
+void mySwap(T& a, T& b) {
     T temp = a;
     a = b;
     b = temp;
 }
 
 template <typename T>
-T myMax (T a, T b){
-    if (a > b){
+T myMax(T a, T b) {
+    if (a > b) {
         return a;
     } else {
         return b;
@@ -18,8 +18,8 @@ T myMax (T a, T b){
 }
 
 template <typename T>
-T myAbs(T x){
-    if(x > 0){
+T myAbs(T x) {
+    if (x > 0) {
         return x;
     } else {
         return -x;

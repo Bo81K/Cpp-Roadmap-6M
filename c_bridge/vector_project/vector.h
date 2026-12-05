@@ -8,19 +8,18 @@
 
 #define VECTOR_INITIAL_CAPACITY 4
 
-typedef struct
-{
-    int *data;
+typedef struct {
+    int* data;
     size_t size;
     size_t capacity;
-} IntVector;  
+} IntVector;
 
-int vector_init(IntVector *v);
-void vector_destroy(IntVector * v);
-int vector_reserve(IntVector *v, size_t new_capacity);
-int vector_push_back(IntVector *v, int value);
-int vector_pop_back(IntVector *v, int * out);
-int vector_get(IntVector* v, size_t index, int *out);
+int vector_init(IntVector* v);
+void vector_destroy(IntVector* v);
+int vector_reserve(IntVector* v, size_t new_capacity);
+int vector_push_back(IntVector* v, int value);
+int vector_pop_back(IntVector* v, int* out);
+int vector_get(IntVector* v, size_t index, int* out);
 int vector_set(IntVector* v, size_t index, int value);
 void vector_print(const IntVector* v);
 

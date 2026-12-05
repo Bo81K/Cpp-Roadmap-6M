@@ -1,5 +1,5 @@
-#include <iostream>
 #include <cmath>
+#include <iostream>
 
 class Shape {
 public:
@@ -19,18 +19,15 @@ protected:
     // в данном примере area_ не используется
 };
 
-Shape::Shape()
-{
+Shape::Shape() {
     std::cout << "Shape constructor\n";
 }
 
-Shape::~Shape()
-{
+Shape::~Shape() {
     std::cout << "Shape destructor\n";
 }
 
-class Rectangle : public Shape
-{
+class Rectangle : public Shape {
 public:
     Rectangle(double width, double height);
     ~Rectangle() override;
@@ -44,8 +41,7 @@ private:
     double height_;
 };
 
-Rectangle::Rectangle(double width, double height)
-{
+Rectangle::Rectangle(double width, double height) {
     std::cout << "Rectangle constructor\n";
     width_ = width;
     height_ = height;
@@ -53,53 +49,51 @@ Rectangle::Rectangle(double width, double height)
     // area_ = width_ * height_;
 }
 
-Rectangle::~Rectangle()
-{
+Rectangle::~Rectangle() {
     std::cout << "Rectangle destructor\n";
 }
 
-double Rectangle::area() const
-{
+double Rectangle::area() const {
     return width_ * height_;
 }
 
-void Rectangle::print() const
-{
-    std::cout << "Rectangle " << width_ << "x" << height_ << " with area:"
-              << area() << "\n";
+void Rectangle::print() const {
+    std::cout << "Rectangle " << width_ << "x" << height_ << " with area:" << area() << "\n";
 }
 
 // Наследник 2
-class Circle : public Shape
-{
+class Circle : public Shape {
 private:
     double radius_;
 
 public:
-    Circle(double radius) : radius_(radius)
-    {
+    Circle(double radius) : radius_(radius) {
         std::cout << "Circle constructor\n";
     }
-    ~Circle() override { std::cout << "Circle destructor\n"; }
+    ~Circle() override {
+        std::cout << "Circle destructor\n";
+    }
 
-    double area() const override { return 3.14159 * radius_ * radius_; }
-    void print() const override { std::cout << "Circle radius = " << radius_ << "\n"; }
+    double area() const override {
+        return 3.14159 * radius_ * radius_;
+    }
+    void print() const override {
+        std::cout << "Circle radius = " << radius_ << "\n";
+    }
 };
 
-int main()
-{
+int main() {
     // попытка создания экземпляра абстрактного класса
     // Shape s; error: cannot declare variable ‘s’ to be of abstract type ‘Shape’
 
     // массив указателей на БАЗОВЫЙ класс
-    Shape *shapes[2];
+    Shape* shapes[2];
 
     shapes[0] = new Rectangle(5.0, 3.0);
     shapes[1] = new Circle(2.0);
 
     std::cout << "\n Processing Shapes \n";
-    for (int i = 0; i < 2; ++i)
-    {
+    for (int i = 0; i < 2; ++i) {
         // хотя указатель имеет тип Shape,
         // вызывается правильный метод (Rectangle или Circle)
         shapes[i]->print();
@@ -107,8 +101,7 @@ int main()
     }
 
     std::cout << "\n Cleanup \n";
-    for (int i = 0; i < 2; ++i)
-    {
+    for (int i = 0; i < 2; ++i) {
         delete shapes[i];
     }
 

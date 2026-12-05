@@ -5,12 +5,12 @@ double safeDivide(double a, double b) {
     if (b == 0.0) {
         throw std::runtime_error("Division by zero!");
     }
-    return a/b;
+    return a / b;
 }
 
 int main() {
-    try{
-        double result = safeDivide (10.0, 2.0);
+    try {
+        double result = safeDivide(10.0, 2.0);
         std::cout << "10/2 = " << result << "\n";
     } catch (const std::exception& e) {
         std::cout << "Error: " << e.what() << "\n";

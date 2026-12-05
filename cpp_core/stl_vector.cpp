@@ -1,10 +1,10 @@
 #include <iostream>
 #include <vector>
 
-int main () {
+int main() {
     std::cout << "Создание вектора\n";
 
-    std::vector <int> numbers;
+    std::vector<int> numbers;
 
     std::cout << "Добавляем элементы\n";
 
@@ -13,20 +13,21 @@ int main () {
     numbers.push_back(30);
     //numbers[100] = 5; UB
 
-    try
-    {
+    try {
         numbers.at(100) = 5;
-    } catch (const std::exception& e){
+    } catch (const std::exception& e) {
         std::cout << "Error: " << e.what() << "\n";
     }
 
     // то же самое без at следовательно без отлова исключения
-    if(100 < numbers.size()) {numbers[100] = 5;}
-    
+    if (100 < numbers.size()) {
+        numbers[100] = 5;
+    }
+
     std::cout << "Size: " << numbers.size() << "\n";
 
     std::cout << "Обращение к элементам\n";
-    
+
     // способ как у массива. Можно указать за границу и всё упадёт
     std::cout << "First: " << numbers[0] << "\n";
 
@@ -45,7 +46,7 @@ int main () {
     std::cout << "Копирование\n";
     // здесь компилятор сам сделает глубокое копирование
     // и следовательно реализует правило трёх
-    std::vector <int> copy = numbers;
+    std::vector<int> copy = numbers;
 
     copy[0] = 999;
 

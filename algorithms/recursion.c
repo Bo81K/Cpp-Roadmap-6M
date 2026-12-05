@@ -1,52 +1,46 @@
 #include <assert.h>
 #include <stddef.h>
-#include <stdio.h>
 #include <stdint.h>
+#include <stdio.h>
 
-int sum_recursive(const int *arr, size_t count){
-    if(count == 0)
-        return 0;
+int sum_recursive(const int* arr, size_t count) {
+    if (count == 0) return 0;
 
     return arr[0] + sum_recursive(arr + 1, count - 1);
 }
 
-int max_recursive(const int *arr, size_t count){
+int max_recursive(const int* arr, size_t count) {
     assert(arr != NULL);
     assert(count > 0);
 
-    if(count == 1)
-        return arr[0];
+    if (count == 1) return arr[0];
 
     int max_of_rest = max_recursive(arr + 1, count - 1);
 
-    if(arr[0] > max_of_rest)
-        return arr[0];
+    if (arr[0] > max_of_rest) return arr[0];
 
     return max_of_rest;
 }
 
-static size_t binary_search_recursive(const int *arr, size_t left, size_t right, int target){
-    if(left >= right)
-        return SIZE_MAX;
+static size_t binary_search_recursive(const int* arr, size_t left, size_t right, int target) {
+    if (left >= right) return SIZE_MAX;
 
     size_t mid = left + (right - left) / 2;
 
-    if(arr[mid] == target)
-        return mid;
+    if (arr[mid] == target) return mid;
 
-    if(arr[mid] < target)
-        return binary_search_recursive(arr, mid + 1, right, target);
+    if (arr[mid] < target) return binary_search_recursive(arr, mid + 1, right, target);
 
     return binary_search_recursive(arr, left, mid, target);
 }
 
-size_t binary_search(const int *arr, size_t count, int target){
+size_t binary_search(const int* arr, size_t count, int target) {
     assert(arr != NULL || count == 0);
 
     return binary_search_recursive(arr, 0, count, target);
 }
 
-int main(void){
+int main(void) {
     int arr[] = {1, 3, 5, 7, 9, 11};
     size_t count = sizeof(arr) / sizeof(arr[0]);
 

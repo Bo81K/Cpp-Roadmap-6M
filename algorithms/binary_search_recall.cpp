@@ -1,21 +1,17 @@
-#include <iostream>
 #include <cassert>
 #include <cstddef>
+#include <iostream>
 #include <optional>
 #include <vector>
 
-std::optional<std::size_t> binary_search_index(
-    const std::vector<int>& arr,
-    int target)
-{
+std::optional<std::size_t> binary_search_index(const std::vector<int>& arr, int target) {
     std::size_t left = 0;
     std::size_t right = arr.size();
 
-    while (left < right)
-    {
-        std::size_t mid = left + (right - left)/2;
+    while (left < right) {
+        std::size_t mid = left + (right - left) / 2;
 
-        if(arr[mid] == target)
+        if (arr[mid] == target)
             return mid;
 
         else if (arr[mid] < target)
@@ -28,18 +24,18 @@ std::optional<std::size_t> binary_search_index(
     return std::nullopt;
 }
 
-void expect_found(const std::vector<int>& arr, int target, std::size_t expect_index){
+void expect_found(const std::vector<int>& arr, int target, std::size_t expect_index) {
     auto result = binary_search_index(arr, target);
     assert(result.has_value());
     assert(*result == expect_index);
 }
 
-void expect_not_found(const std::vector<int>& arr, int target){
+void expect_not_found(const std::vector<int>& arr, int target) {
     auto result = binary_search_index(arr, target);
     assert(!result.has_value());
 }
 
-int main(){
+int main() {
     std::vector<int> numbers = {1, 3, 5, 7, 9, 11};
 
     expect_found(numbers, 1, 0);
@@ -54,7 +50,7 @@ int main(){
     std::vector<int> empty;
     expect_not_found(empty, 1);
 
-    std::cout<< "Binary_search test passed\n";
+    std::cout << "Binary_search test passed\n";
 
     return 0;
 }

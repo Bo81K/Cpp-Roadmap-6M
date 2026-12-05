@@ -1,25 +1,24 @@
+#include <cstring>
 #include <iostream>
 #include <vector>
-#include <cstring>
 
 int copyCount = 0;
 int moveCount = 0;
 
-class MyString
-{
+class MyString {
 private:
     char* data_ = nullptr;
     size_t size_ = 0;
 
 public:
-    MyString(const char* str){
+    MyString(const char* str) {
         size_ = std::strlen(str);
         data_ = new char[size_ + 1];
         std::strcpy(data_, str);
         std::cout << "Constructor: " << data_ << "\n";
     }
 
-    MyString(const MyString& other){
+    MyString(const MyString& other) {
         copyCount++;
         size_ = other.size_;
         data_ = new char[size_ + 1];
@@ -27,7 +26,7 @@ public:
         std::cout << "COPY constructor: " << data_ << "\n";
     }
 
-    MyString(MyString&& other) noexcept{
+    MyString(MyString&& other) noexcept {
         /*Конструктор перемещения вызывается на объекте s3 (это this),
             а параметр other - это s1*/
         moveCount++;
@@ -37,14 +36,14 @@ public:
 
         other.size_ = 0;
         other.data_ = nullptr;
-        
+
         std::cout << "MOVE constructor: " << data_ << "\n";
     }
 
-    MyString& operator = (MyString&& other) noexcept {
+    MyString& operator=(MyString&& other) noexcept {
         moveCount++;
 
-        if (this == &other){
+        if (this == &other) {
             return *this;
         }
 
@@ -62,21 +61,20 @@ public:
     }
 
     MyString& operator=(const MyString& other) {
-        if (this == &other) 
-            return *this;
+        if (this == &other) return *this;
         copyCount++;
-        
+
         delete[] data_;
-        
+
         size_ = other.size_;
         data_ = new char[size_ + 1];
         std::strcpy(data_, other.data_);
-        
+
         std::cout << "COPY assignment: " << data_ << "\n";
         return *this;
     }
 
-    ~MyString(){
+    ~MyString() {
         std::cout << "Destructor: " << (data_ ? data_ : "(null)") << "\n";
         delete[] data_;
     }
@@ -86,9 +84,8 @@ public:
     }
 };
 
-
-int main(){
-    MyString s1 ("Hello");
+int main() {
+    MyString s1("Hello");
     std::cout << "Создаём копию\n";
     MyString s2 = s1;
 
@@ -101,47 +98,56 @@ int main(){
     std::cout << "s3: ";
     s3.print();
 
-        std::cout << "Оператор присваивания перемещением\n";
+    std::cout << "Оператор присваивания перемещением\n";
     MyString a("Hello");
     MyString b("World");
-    
+
     std::cout << "Before move assignment:\n";
-    std::cout << "a: "; a.print();
-    std::cout << "b: "; b.print();
-    
+    std::cout << "a: ";
+    a.print();
+    std::cout << "b: ";
+    b.print();
+
     b = std::move(a);  // оператор присваивания перемещением
-    
+
     std::cout << "After move assignment:\n";
-    std::cout << "a: "; a.print();
-    std::cout << "b: "; b.print();
+    std::cout << "a: ";
+    a.print();
+    std::cout << "b: ";
+    b.print();
 
     std::cout << "Оператор присваивания копированием\n";
     MyString c("Original");
     MyString d("Target");
-    
+
     std::cout << "Before copy assignment:\n";
-    std::cout << "c: "; c.print();
-    std::cout << "d: "; d.print();
-    
+    std::cout << "c: ";
+    c.print();
+    std::cout << "d: ";
+    d.print();
+
     d = c;  // оператор присваивания копированием
-    
+
     std::cout << "After copy assignment:\n";
-    std::cout << "c: "; c.print();
-    std::cout << "d: "; d.print();
-    
+    std::cout << "c: ";
+    c.print();
+    std::cout << "d: ";
+    d.print();
+
     std::cout << "Самоприсваивание\n";
     c = c;
-    std::cout << "c after self-assignment: "; c.print();
+    std::cout << "c after self-assignment: ";
+    c.print();
 
     std::cout << "\nMyString в векторе\n";
 
     std::vector<MyString> vec;
-    
-    // при расширении вектор будет ПЕРЕМЕЩАТЬ элементы, а не копировать    
+
+    // при расширении вектор будет ПЕРЕМЕЩАТЬ элементы, а не копировать
     vec.emplace_back("First");
     std::cout << "Добавляем второй (вектор расширяется)\n";
     vec.emplace_back("Second");
-    
+
     std::cout << "\nСодержимое вектора\n";
     for (const auto& s : vec) {
         s.print();
