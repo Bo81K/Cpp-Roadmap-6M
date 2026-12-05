@@ -20,7 +20,7 @@ public:
 int main() {
     std::cout << "=== 1. Апкастинг ===\n";
     Dog dog;
-    Animal* a = &dog;   // ← вот эта строка сейчас НЕ скомпилируется
+    Animal *a = &dog;
     a->speak();
 
     std::cout << "\n=== 2. Полиморфное удаление ===\n";
